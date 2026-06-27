@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+*.db
+smoke.db
+migrate.db
+*.log
+.pytest_cache/
+tests/
+.git/
+.gitignore
+README.md

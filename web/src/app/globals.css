@@ -1,0 +1,168 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   SpendFlow design tokens — ported 1:1 from the design system
+   (tokens/colors.css, typography.css, spacing.css, radius.css).
+   ============================================================ */
+:root {
+  /* Brand */
+  --brand-violet: #7c3aed;
+  --brand-indigo: #5a4bf0;
+  --brand-blue: #2563eb;
+  --brand-violet-700: #6d28d9;
+  --brand-blue-700: #1d4ed8;
+  --brand-gradient: linear-gradient(135deg, #7c3aed 0%, #4f46e5 45%, #2563eb 100%);
+  --brand-gradient-soft: linear-gradient(135deg, #ede9fe 0%, #dbeafe 100%);
+  --brand-gradient-vivid: linear-gradient(120deg, #8b5cf6 0%, #6366f1 50%, #3b82f6 100%);
+
+  --brand-50: #f3f0ff;
+  --brand-100: #e9e3ff;
+  --brand-200: #d6cbff;
+  --brand-300: #b7a4fb;
+  --brand-400: #9b82f7;
+  --brand-500: #7c3aed;
+  --brand-600: #6d28d9;
+  --brand-700: #5b21b6;
+
+  /* Slate / neutral ramp */
+  --slate-0: #ffffff;
+  --slate-50: #f8fafc;
+  --slate-100: #f1f5f9;
+  --slate-200: #e7ecf3;
+  --slate-300: #cbd5e1;
+  --slate-400: #94a3b8;
+  --slate-500: #64748b;
+  --slate-600: #475569;
+  --slate-700: #334155;
+  --slate-800: #1e293b;
+  --slate-900: #0f172a;
+  --ink: #11131c;
+
+  /* Semantic */
+  --success: #16a34a;
+  --success-soft: #dcfce7;
+  --warning: #f59e0b;
+  --warning-soft: #fef3c7;
+  --danger: #dc2626;
+  --danger-soft: #fee2e2;
+  --info: #2563eb;
+  --info-soft: #dbeafe;
+
+  /* Category palette */
+  --cat-food: #fb923c;
+  --cat-utility: #14b8a6;
+  --cat-shisha: #a855f7;
+  --cat-entertainment: #ec4899;
+  --cat-travel: #3b82f6;
+  --cat-misc: #94a3b8;
+  --cat-groceries: #22c55e;
+  --cat-health: #ef4444;
+  --cat-shopping: #f59e0b;
+  --cat-subscriptions: #6366f1;
+
+  /* Surfaces / text / borders */
+  --bg-app: #f4f6fb;
+  --surface-card: #ffffff;
+  --surface-sunken: #f1f5f9;
+
+  --text-strong: var(--slate-900);
+  --text-body: var(--slate-700);
+  --text-muted: var(--slate-500);
+  --text-faint: var(--slate-400);
+  --text-on-brand: #ffffff;
+  --text-on-brand-dim: rgba(255, 255, 255, 0.72);
+
+  --border-subtle: var(--slate-200);
+  --border-default: var(--slate-300);
+  --border-strong: var(--slate-400);
+
+  --accent: var(--brand-500);
+  --accent-press: var(--brand-600);
+  --focus-ring: rgba(124, 58, 237, 0.4);
+
+  /* Type — families bound to next/font CSS variables */
+  --font-display: var(--font-poppins), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-amount: var(--font-poppins), system-ui, sans-serif;
+
+  --fs-display: 34px;
+  --fs-h1: 26px;
+  --fs-h2: 21px;
+  --fs-h3: 18px;
+  --fs-body: 15px;
+  --fs-label: 14px;
+  --fs-small: 13px;
+  --fs-caption: 11px;
+
+  /* Radius */
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-2xl: 28px;
+  --radius-pill: 999px;
+  --radius-full: 50%;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.12);
+  --shadow-brand: 0 12px 28px rgba(99, 57, 217, 0.35);
+  --shadow-fab: 0 10px 24px rgba(79, 70, 229, 0.4);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+}
+
+body {
+  background: var(--bg-app);
+  color: var(--text-body);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Money amounts: Poppins, tabular figures, tight tracking. */
+.tabular {
+  font-family: var(--font-amount);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+/* The one gradient moment per surface. */
+.bg-brand-gradient {
+  background: var(--brand-gradient);
+}
+
+/* Respect reduced-motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Visible keyboard focus everywhere. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Thin slate scrollbars for the desktop chrome. */
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--slate-300) transparent;
+}

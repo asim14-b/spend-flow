@@ -1,0 +1,58 @@
+# Full local stack: Postgres + FastAPI API + Next.js web.
+#
+#   docker compose up --build           # build & run db + api + web
+#   open http://localhost:3000          # web app
+#   open http://localhost:8000/docs     # API docs (read the signup PIN from logs)
+#   docker compose logs -f api          # watch the console-email PIN on signup
+#   docker compose down                 # stop  (add -v to wipe the DB volume)
+#
+# This mirrors production: the API runs ENVIRONMENT=prod and applies Alembic
+# migrations on boot. Point DATABASE_URL at Supabase instead of the db service
+# to run the same containers against your managed database (see DEPLOY.md).
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: spendflow-db
+    environment:
+      POSTGRES_USER: spendflow
+      POSTGRES_PASSWORD: spendflow
+      POSTGRES_DB: spendflow
+    ports:
+      - "5432:5432"
+    volumes:
+      - spendflow_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U spendflow"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: ./backend
+    container_name: spendflow-api
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      ENVIRONMENT: prod
+      DATABASE_URL: postgresql+asyncpg://spendflow:spendflow@db:5432/spendflow
+      JWT_SECRET: ${JWT_SECRET:-local-dev-secret-change-me-please-32-characters-min}
+      CORS_ORIGINS: http://localhost:3000
+      EMAIL_MODE: console
+    ports:
+      - "8000:8000"
+
+  web:
+    build:
+      context: ./web
+      args:
+        # Baked into the browser bundle — points at the API on the host port.
+        NEXT_PUBLIC_API_BASE_URL: http://localhost:8000/api/v1
+    container_name: spendflow-web
+    depends_on:
+      - api
+    ports:
+      - "3000:3000"
+
+volumes:
+  spendflow_pgdata:
